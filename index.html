@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <!-- Cookiebot consent - must stay the first script in <head>, ahead of every other script and tracking tag, so data-blockingmode="auto" can hold them until consent. -->
   <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="5905147e-6b78-4c49-a577-3cbd41b2032f" data-blockingmode="auto" type="text/javascript"></script>
-  <script src="analytics.js?v=20261101"></script>
+  <script src="analytics.js?v=20261130"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X2SDXRFETN"></script>
   <script>
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261103" />
+  <link rel="stylesheet" href="styles.css?v=20261130" />
 
   <!-- Set a `js` flag before first paint so enhancement-only styles
        (e.g. the coverage bars animating up from zero) never flash
@@ -402,6 +402,48 @@
         <div class="pains__cta">
           <a href="#demo" class="btn btn--primary btn--lg" data-demo-open>Book a use-case session</a>
           <p class="pains__micro">These are six blind spots of many. Bring the one you most need to see.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- 2a+ SELF-CHECK BAND                                           -->
+    <!-- Low-commitment step between the blind spots and the proof:    -->
+    <!-- links to /self-check/ (the email is asked there, after the    -->
+    <!-- answers). The card is an illustration, not real data.         -->
+    <!-- ============================================================= -->
+    <section class="section section--tint sc-band reveal" id="self-check" aria-labelledby="scHeading" data-section="self-check" data-step="offer">
+      <div class="container sc-band__grid">
+        <div class="sc-band__copy">
+          <span class="eyebrow-label">Self-check</span>
+          <h2 id="scHeading" class="sc-band__title">How many of these blind spots does your team have?</h2>
+          <p class="sc-band__lead">Eight questions show where you stand and where to start.</p>
+          <ul class="sc-band__ticks">
+            <li>Your level from 1 to 5</li>
+            <li>All five areas side by side</li>
+            <li>A check to run with your team for each area</li>
+          </ul>
+          <div class="sc-band__act">
+            <a href="self-check/" class="btn btn--primary btn--lg sc-band__btn">Take the 5-min quiz <svg class="sc-band__chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <p class="sc-band__micro">We never see your answers. They stay in your browser.</p>
+          </div>
+        </div>
+        <div class="sc-band__visual" aria-hidden="true">
+          <div class="sc-card">
+            <span class="sc-card__tag">Example result</span>
+            <div class="sc-card__level">
+              <span class="sc-card__lab">Your level</span>
+              <span class="sc-card__steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+              <span class="sc-card__of"><b>3</b> of 5</span>
+            </div>
+            <ul class="sc-card__rows">
+                <li class="sc-card__row is-first"><span class="sc-card__name">Coverage</span><span class="sc-card__bar"><i style="width:34%"></i></span><span class="sc-card__flag">Look here first</span></li>
+                <li class="sc-card__row"><span class="sc-card__name">Coaching</span><span class="sc-card__bar"><i style="width:62%"></i></span></li>
+                <li class="sc-card__row"><span class="sc-card__name">Quality</span><span class="sc-card__bar"><i style="width:71%"></i></span></li>
+                <li class="sc-card__row"><span class="sc-card__name">Evidence</span><span class="sc-card__bar"><i style="width:55%"></i></span></li>
+                <li class="sc-card__row"><span class="sc-card__name">Signals</span><span class="sc-card__bar"><i style="width:46%"></i></span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

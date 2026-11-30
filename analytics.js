@@ -179,6 +179,7 @@
     if (a.hasAttribute("data-demo-open") || /#(demo|contact)$/.test(href)) type = "book";
     else if (/webinar/i.test(href)) type = "webinar";
     else if (/linkedin\.com/i.test(href)) type = "linkedin";
+    else if (/self-check/i.test(href)) type = "selfcheck";
     var where = locationOf(a);
     if (type) {
       send("cta_click", {
