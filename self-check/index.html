@@ -94,7 +94,7 @@ th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-
 .vals li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--hairline);border-radius:var(--r-card);padding:14px}
 .vi{flex:0 0 40px;height:40px;border-radius:50%;background:var(--tint-50);color:var(--orange);display:flex;align-items:center;justify-content:center}
 .vals b{display:block;font-size:15px;line-height:1.25;margin-bottom:2px;color:var(--ink)}.vals li>span:last-child{font-size:14px;color:var(--ink-soft);line-height:1.35}
-.vals{margin-bottom:10px}[tabindex="-1"]:focus{outline:none}.privnote{font-size:16px;line-height:1.5;margin:0 0 16px}.savenote{margin:22px 0 10px;padding:12px 16px;border-left:4px solid var(--orange);background:#FFF7F5;border-radius:0 10px 10px 0;font-size:16px;line-height:1.5}.savenote .sn-h{margin:0 0 8px}.savenote ul{list-style:none;margin:0;padding:0}.savenote li{position:relative;padding-left:22px;margin:0 0 8px}.savenote li:last-child{margin-bottom:0}.savenote li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--orange)}.vnote{font-size:17px;font-style:italic;color:var(--ink-soft);margin:6px 0 22px}#gate{padding:18px 22px;margin:0 0 12px}.arealab{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}.areas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0}.areas li{background:#fff;border:1px solid var(--hairline);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.vals{margin-bottom:10px}[tabindex="-1"]:focus{outline:none}.privnote{font-size:16px;line-height:1.5;margin:0 0 16px}.savenote{margin:22px 0 10px;padding:12px 16px;border-left:4px solid var(--orange);background:#FFF7F5;border-radius:0 10px 10px 0;font-size:16px;line-height:1.5}.savenote .sn-h{margin:0 0 8px}.savenote ul{list-style:none;margin:0;padding:0}.savenote li{position:relative;padding-left:22px;margin:0 0 8px}.savenote li:last-child{margin-bottom:0}.savenote li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--orange)}.vnote{font-size:17px;font-style:italic;color:var(--ink-soft);margin:6px 0 22px}.startcue{text-align:center;margin:0 0 10px}.chev{display:inline-flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink);padding:4px 12px}.chev-lab{font-weight:700;font-size:16px}.chev-ic{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:var(--orange);color:#fff;animation:chevbob 1.8s ease-in-out infinite}.chev:hover .chev-ic,.chev:focus-visible .chev-ic{filter:brightness(.95)}@keyframes chevbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){.chev-ic{animation:none}}.areanav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}.areanav span{font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;border:1px solid var(--hairline);background:#fff;color:var(--ink-soft)}.areanav span.on{background:#FFF1EE;border-color:var(--orange);color:var(--ink)}#s-quiz.inl{border-top:1px solid var(--hairline);padding-top:22px;margin-top:6px}#privInline{margin:18px 0 0}@media(max-width:760px){#s-intro .vals{gap:8px;margin-bottom:6px}#s-intro .vals li{padding:10px 12px}#s-intro .vnote{font-size:15px;line-height:1.45;margin:2px 0 12px}.chev-ic{width:52px;height:52px}.chev-lab{font-size:15px}.chev{gap:6px}}
 @media(max-width:760px){.vals{grid-template-columns:1fr}}
 .rule{border:0;border-top:1px solid var(--hairline);margin:32px 0 6px}
 @media(max-width:760px){.pgrid{grid-template-columns:1fr}}
@@ -164,22 +164,20 @@ th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-
   <section id="s-intro">
     <span class="eyebrow" id="eyN">Self-check quiz · about 5 minutes · 12 questions</span>
     <h1>Test how well you turn customer conversations into insights.</h1>
-    <p class="lead" id="leadN" style="margin-bottom:18px">Eight questions, about 5 minutes. You get a level from 1 to 5, the area to look at first, and one question to ask your team for each area.</p>
-    <div class="card" id="gate"><div id="noGate"><button class="btn btn--primary" id="startBtn">Start the self-check</button></div></div>
-    <p class="privnote"><b>Your answers never leave this page.</b> We cannot see them and keep no copy.</p>
-    <p class="vnote">Pick what usually happens. &ldquo;I'm not sure&rdquo; is fine: at the end you get the questions you skipped, with a note on who is most likely to know, and you can change your answer.</p>
-    <p class="arealab">Five areas we look at</p>
-    <ul class="areas"><li>Coverage</li><li>Agent support and coaching</li><li>Quality and protocol</li><li>Evidence and compliance</li><li>Customer signals and business use</li></ul>
+    <p class="lead" id="leadN" style="margin-bottom:14px">Eight questions, about 5 minutes. This self-check quiz gives you:</p>
     <ul class="vals">
       <li><span class="vi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V14M9 18V11M14 18V8M19 18V5"/></svg></span><span><b>Where you stand</b>A level from 1 to 5</span></li>
       <li><span class="vi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg></span><span><b>Where to start</b>Your weakest area</span></li>
       <li><span class="vi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg></span><span><b>A question to check with facts</b>One to ask your team</span></li>
     </ul>
+    <p class="vnote">Pick what usually happens. &ldquo;I'm not sure&rdquo; is fine: at the end you get the questions you skipped, with a note on who is most likely to know, and you can change your answer.</p>
+    <div class="startcue"><button type="button" class="chev" id="startBtn" aria-label="Start with question 1"><span class="chev-lab">Start with question 1</span><span class="chev-ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
   </section>
 
 
   <!-- SCREEN 2: quiz -->
   <section id="s-quiz" class="hide">
+    <div class="areanav" id="areaNav" aria-label="Areas covered"></div>
     <div class="qmeta"><span id="qDom"></span><span id="qNum" aria-live="polite"></span></div>
     <div class="prog" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog"></i></div>
     <h2 class="q" id="qText"></h2>
@@ -187,6 +185,8 @@ th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-
     <div id="qOpts"></div>
     <div class="nav"><button class="link" id="back">Back</button><span class="small">Pick the answer closest to what usually happens.</span></div>
   </section>
+
+  <p class="privnote" id="privInline"><b>Your answers never leave this page.</b> We cannot see them and keep no copy.</p>
 
   <!-- SCREEN 2b: email before result (variant) -->
   <section id="s-resgate" class="hide">
@@ -378,21 +378,26 @@ function calc(eff){var d={},n=0,pts=0,max=0;ORDER.forEach(function(k){d[k]={pts:
 function merge(){return{eff:sess.leader.ans.map(function(a){return isUnk(a)?null:a})}}
 
 // ---------- routing and intro ----------
-function initIntro(){}
-$("startBtn").onclick=function(){ev("selfcheck_start",{gate:mode()});begin(CORE.slice())};
+var inline=true;
+function setInline(v){inline=v;$("s-intro").classList.toggle("hide",!v);$("privInline").classList.toggle("hide",!v);$("s-quiz").classList.toggle("inl",v)}
+var AREA_SHORT={cov:"Coverage",coa:"Coaching",qua:"Quality",evi:"Evidence",sig:"Signals"},AREA_ORDER=["cov","coa","qua","evi","sig"];
+function renderAreaNav(d){var n=$("areaNav");if(!n.children.length)n.innerHTML=AREA_ORDER.map(function(k){return '<span data-a="'+k+'">'+AREA_SHORT[k]+'</span>'}).join("");[].forEach.call(n.children,function(c){var on=c.dataset.a===d;c.classList.toggle("on",on);if(on)c.setAttribute("aria-current","step");else c.removeAttribute("aria-current")})}
+function initIntro(){qlist=CORE.slice();ans=[];cur=0;gaSent={};renderQ();setInline(true);$("s-quiz").classList.remove("hide");
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){ga("quiz_q1",null,true);io.disconnect()}},{threshold:.6});io.observe($("qText"))}}
+$("startBtn").onclick=function(){ga("quiz_cue_click");$("s-quiz").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var f=document.querySelector("#qOpts .opt");if(f)try{f.focus({preventScroll:true})}catch(e){}},600)};
 
 // ---------- quiz ----------
 function begin(list,keep){qlist=list;if(!keep)ans=[];cur=0;if(!sharpening&&!reanswering){gaSent={};ga("quiz_start",{gate_mode:mode()})}renderQ();show("s-quiz")}
 function renderQ(){
-  var qi=qlist[cur],q=Q[qi];if(!sharpening&&!reanswering)ga("quiz_q"+(cur+1),null,true);$("qDom").textContent=DOMAINS[q.d].name;$("qNum").textContent="Question "+(cur+1)+" of "+qlist.length;
+  var qi=qlist[cur],q=Q[qi];if(!sharpening&&!reanswering&&!(inline&&cur===0))ga("quiz_q"+(cur+1),null,true);renderAreaNav(q.d);$("qNum").textContent="Question "+(cur+1)+" of "+qlist.length;
   $("prog").style.width=(cur/qlist.length*100)+"%";$("prog").parentNode.setAttribute("aria-valuenow",Math.round(cur/qlist.length*100));$("qText").textContent=q.q;$("qHint").textContent=q.h;
   var h="",ord=[];q.o.forEach(function(o,i){if(i)ord.push(i)});ord.push(0);ord.forEach(function(i){var o=q.o[i];h+='<button class="opt'+(i===0?" ns":"")+(ans[qi]===i?" sel":"")+'" data-i="'+i+'"'+'>'+o[0]+(i===0&&!q.x?'<span class="nsnote">At the end we will help you ask someone who does.</span>':'')+'</button>'});
   $("qOpts").innerHTML=h;if(cur>0){var qt=$("qText");qt.setAttribute("tabindex","-1");try{qt.focus({preventScroll:true})}catch(e){}}
   [].forEach.call($("qOpts").children,function(b){b.onclick=function(){
-    ans[qi]=+b.dataset.i;ev("selfcheck_q",{n:cur+1,domain:q.d});
+    ans[qi]=+b.dataset.i;ev("selfcheck_q",{n:cur+1,domain:q.d});if(inline){setInline(false);ga("quiz_start",{gate_mode:mode()});window.scrollTo(0,0)}
     if(cur<qlist.length-1){cur++;renderQ()}else finish()}});
   $("back").style.visibility=cur?"visible":"hidden"}
-$("back").onclick=function(){if(cur>0){cur--;renderQ()}};
+$("back").onclick=function(){if(cur>0){cur--;renderQ();if(cur===0&&!sharpening&&!reanswering){setInline(true);window.scrollTo(0,0)}}};
 function finish(){$("prog").style.width="100%";$("prog").parentNode.setAttribute("aria-valuenow",100);
   if(reanswering){var s3=Q.map(function(q,i){return ans[i]==null?0:ans[i]});ans=s3;reanswering=false;sess.leader.ans=s3.slice();ev("selfcheck_reanswer");showResult();return}
   if(sharpening){var s2=Q.map(function(q,i){return ans[i]==null?0:ans[i]});ans=s2;sharpening=false;sess.leader.ans=s2.slice();sess.leader.sharp=true;ev("selfcheck_sharpen_complete");ga("quiz_sharpen_complete");showResult();return}
@@ -513,10 +518,10 @@ $("resForm").onsubmit=function(e){e.preventDefault();var f=$("resForm"),m=validW
   setTimeout(go,8000)};
 $("sharpGo").onclick=function(){ev("selfcheck_sharpen_start");ga("quiz_sharpen_start");sharpening=true;ans=sess.leader.ans.slice();EXTRA.forEach(function(i){ans[i]=null});begin(EXTRA.slice(),true)};
 $("bPrint").onclick=function(){ev("selfcheck_print");window.print()};
-$("bRestart").onclick=function(){ev("selfcheck_restart");sess=null;ans=[];gotEmail=null;initIntro();show("s-intro")};
+$("bRestart").onclick=function(){ev("selfcheck_restart");sess=null;ans=[];gotEmail=null;show("s-intro");initIntro()};
 
 (function(){var W=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen"],n=CORE.length,w=W[n]||n;
-  $("eyN").textContent="Self-check quiz \u00b7 about 5 minutes \u00b7 "+n+" questions";$("leadN").textContent=w+" questions, about 5 minutes. You get a level from 1 to 5, the area to look at first, and one question to ask your team for each area."})();
+  $("eyN").textContent="Self-check quiz \u00b7 about 5 minutes \u00b7 "+n+" questions";$("leadN").textContent=w+" questions, about 5 minutes. This self-check quiz gives you:"})();
 var bk=$("bookBtn");if(bk)bk.addEventListener("click",function(){ga("quiz_book_click",{location:"result"})});
 initIntro();
 </script>
