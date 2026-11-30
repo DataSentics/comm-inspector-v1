@@ -1021,6 +1021,23 @@ a { color: inherit; text-decoration: none; }
   background: var(--hairline);
   margin: 0 20px;
 }
+/* Narrow screens. The rules above re-show the byline after the 620px
+   "hide byline" rule, so the header overflowed below ~490px and pushed the
+   hamburger off-screen. At <=920px the CTA is hidden, so its divider goes
+   too; the hamburger and byline never shrink. Below 480px the byline no
+   longer fits at full size, so it goes (Bull stays visible in the trust
+   strip right under the hero). */
+@media (max-width: 920px) {
+  .nav__cta-divider { display: none; }
+  .nav__toggle { flex-shrink: 0; }
+  .nav__byline { flex-shrink: 0; }
+}
+@media (max-width: 480px) {
+  .nav__byline { display: none; }
+  .nav__toggle { margin-left: auto; }
+  .nav__brand { min-width: 0; flex-shrink: 1; }
+  .nav__logo { max-width: 100%; }
+}
 
 /* --- Footer: Bull symbol watermark --- */
 .site-footer {
