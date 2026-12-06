@@ -132,3 +132,7 @@ checking that `styles.css` loaded (a second stale server on port 8087 once reset
   `landing_variant`, `referrer`, `homepage_variant`, `page_url` at submit time. First-touch values are kept in
   `sessionStorage` only after Cookiebot statistics consent; without consent only the current URL is used.
 - Every page now has a `canonical` (absolute, no query), so `?hp=v2` URLs never compete in search.
+- **Self-check card animation** (`sc-card-anim.js`, homepage `#self-check`): plays once when the card is
+  half in view (after the band's `.reveal` finishes), animating only transform/opacity (bars, steps, number,
+  "Look here first"). The HTML is already the final state: without JS, without IntersectionObserver or with
+  `prefers-reduced-motion: reduce` the script never adds `.is-armed`, so the static card shows. No loop, no replay.

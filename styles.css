@@ -2300,11 +2300,11 @@ html.vid-gate-open { overflow: hidden; }
 /* ============================================================
    Self-check band (homepage, after #pains). Card = illustration.
    ============================================================ */
-.sc-band { padding-block: clamp(36px, 3.4vw, 46px); }
+.sc-band { padding-block: clamp(56px, 5.5vw, 80px); }
 .sc-band__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .sc-band__title { font-family: var(--font-display); font-weight: 500; color: var(--ink); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.02em; margin: 8px 0 10px; max-width: 28ch; text-wrap: balance; }
-.sc-band__lead { font-size: 18px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 12px; }
-.sc-band__ticks { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.sc-band__lead { font-size: 18px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 22px; }
+.sc-band__ticks { list-style: none; margin: 0 0 38px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .sc-band__ticks li { position: relative; padding-left: 28px; font-size: 16px; line-height: 1.45; color: var(--ink); }
 .sc-band__ticks li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 16px; height: 9px; border-left: 2.5px solid var(--orange); border-bottom: 2.5px solid var(--orange); transform: rotate(-45deg); transform-origin: center; }
 .sc-band__btn { display: inline-flex; align-items: center; gap: 8px; }
@@ -2330,6 +2330,22 @@ html.vid-gate-open { overflow: hidden; }
 .sc-card__row.is-first { color: var(--ink); }
 .sc-card__row.is-first .sc-card__bar i { background: var(--orange); }
 .sc-card__flag { grid-column: 2; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--orange); }
+
+/* One-shot card animation (sc-card-anim.js). The HTML is already the final state;
+   .is-armed (added by JS only when motion is allowed) rewinds it, .is-playing runs it.
+   Only transform/opacity move, plus a short colour fade on the level steps. */
+.sc-card.is-armed .sc-card__bar i { transform: scaleX(0); transform-origin: left center; }
+.sc-card.is-armed .sc-card__steps i { transition: background-color .2s ease; }
+.sc-card.is-armed .sc-card__steps i.on:nth-child(n+2) { background: #E9EBF0; }
+.sc-card.is-armed .sc-card__flag { opacity: 0; transform: translateY(4px); }
+.sc-card.is-playing .sc-card__bar i { transform: scaleX(1); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.sc-card.is-playing .sc-card__row:nth-child(2) .sc-card__bar i { transition-delay: .1s; }
+.sc-card.is-playing .sc-card__row:nth-child(3) .sc-card__bar i { transition-delay: .2s; }
+.sc-card.is-playing .sc-card__row:nth-child(4) .sc-card__bar i { transition-delay: .3s; }
+.sc-card.is-playing .sc-card__row:nth-child(5) .sc-card__bar i { transition-delay: .4s; }
+.sc-card.is-playing .sc-card__steps i.on:nth-child(2) { background: var(--orange); transition-delay: .6s; }
+.sc-card.is-playing .sc-card__steps i.on:nth-child(3) { background: var(--orange); transition-delay: 1.2s; }
+.sc-card.is-playing .sc-card__flag { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .3s ease-out; transition-delay: 1.9s; }
 
 @media (max-width: 820px) {
   .sc-band__grid { grid-template-columns: 1fr; gap: 30px; }
